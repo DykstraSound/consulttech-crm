@@ -30,7 +30,7 @@ export default function Home() {
       seo={{
         title: "ConsultTech CRM | You've Got the Plan. I Build the System Behind It.",
         description:
-          "Zoho and Salesforce CRM for construction, manufacturing and automotive aftermarket businesses with 100 people or fewer. Start with a free 30-minute Punch List call and a written plan in 48 hours.",
+          "Zoho and Salesforce CRM for construction, manufacturing and automotive aftermarket businesses with 100 people or fewer. Start with a free 30-minute call and your Blueprint in 48 hours.",
         path: "/",
         jsonLd: JSON_LD,
       }}

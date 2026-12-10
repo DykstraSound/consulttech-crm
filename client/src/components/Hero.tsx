@@ -1,7 +1,7 @@
-/* Home hero: the core promise, who it's for, and the Punch List call to action. */
+/* Home hero: the core promise, who it's for, and the Blueprint call to action. */
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import PunchListButton from "@/components/PunchListButton";
+import BlueprintButton from "@/components/BlueprintButton";
 import heroImage from "@assets/stock_images/web/hero-construction.webp";
 
 export default function Hero() {
@@ -20,12 +20,12 @@ export default function Hero() {
           budget and the way your crew actually works.
         </p>
         <div className="mt-10 flex flex-col sm:flex-row gap-4">
-          <PunchListButton size="lg" />
+          <BlueprintButton size="lg" />
           <Button asChild size="lg" variant="outline" className="border-white/40 text-white hover:bg-white/10">
             <Link href="/how-it-works">See How It Works</Link>
           </Button>
         </div>
-        <p className="mt-4 text-sm text-gray-400">Free 30-minute call. Written punch list in 48 hours.</p>
+        <p className="mt-4 text-sm text-gray-400">Free 30-minute call. Your Blueprint in 48 hours.</p>
       </div>
       <div className="safety-stripe absolute bottom-0 inset-x-0 h-2" aria-hidden="true" />
     </section>

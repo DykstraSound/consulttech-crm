@@ -1,8 +1,8 @@
 /*
   UTM tracking: captures utm_* tags from the URL a visitor lands on, keeps them in sessionStorage
   for the visit (so they survive navigating to /contact), and maps them to the Zoho Web-to-Lead
-  field names (Lead fields UTM_Source..UTM_Content). The static /punch-list page writes the same
-  storage key with an inline script, so keep STORAGE_KEY in sync with client/public/punch-list/index.html.
+  field names (Lead fields UTM_Source..UTM_Content). The static /blueprint page writes the same
+  storage key with an inline script, so keep STORAGE_KEY in sync with client/public/blueprint/index.html.
 */
 
 export const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content"] as const;

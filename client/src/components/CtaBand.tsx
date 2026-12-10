@@ -1,5 +1,5 @@
-/* Closing band used on every page: "Not for everyone" with the Punch List CTA, plus the talk-first card. */
-import PunchListButton from "@/components/PunchListButton";
+/* Closing band used on every page: "Not for everyone" with the Blueprint CTA, plus the talk-first card. */
+import BlueprintButton from "@/components/BlueprintButton";
 import TalkFirstCard from "@/components/TalkFirstCard";
 
 export default function CtaBand() {
@@ -14,7 +14,7 @@ export default function CtaBand() {
             If you want someone to tell you everything's fine, I'm not your guy. If you know something's broken and
             you're ready to hear what it is, let's talk.
           </p>
-          <PunchListButton size="lg" />
+          <BlueprintButton size="lg" />
         </div>
         <div className="md:col-span-2">
           <TalkFirstCard />

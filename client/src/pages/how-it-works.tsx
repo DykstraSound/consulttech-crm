@@ -10,9 +10,9 @@ export default function HowItWorksPage() {
   return (
     <PageLayout
       seo={{
-        title: "How It Works: Punch List, Build, Keep It Running | ConsultTech CRM",
+        title: "How It Works: Blueprint, Build, Keep It Running | ConsultTech CRM",
         description:
-          "Start with a free 30-minute Punch List call and a written plan in 48 hours. Then a 1–2 month build and optional monthly support. Zoho or Salesforce.",
+          "Start with a free 30-minute Blueprint call: your top 3 fixes within 48 hours. Then a 1–2 month build and optional monthly support. Zoho or Salesforce.",
         path: "/how-it-works",
       }}
     >
@@ -26,7 +26,7 @@ export default function HowItWorksPage() {
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             title={<>What it <span className="text-primary">costs</span></>}
-            sub="Every business is different, so pricing is set in the proposal after the Punch List, fit to your budget and your tools. You'll know the number before any work starts."
+            sub="Every business is different, so pricing is set in the proposal after the Blueprint, fit to your budget and your tools. You'll know the number before any work starts."
           />
         </div>
       </section>

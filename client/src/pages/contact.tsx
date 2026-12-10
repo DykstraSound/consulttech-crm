@@ -7,15 +7,15 @@ export default function ContactPage() {
   return (
     <PageLayout
       seo={{
-        title: "Get Your Free Punch List | ConsultTech CRM",
+        title: "Get Your Free Blueprint | ConsultTech CRM",
         description:
-          "Book a free 30-minute Punch List call, or send a few details first. You'll get a written plan for your CRM and your numbers within 48 hours.",
+          "Book a free 30-minute Blueprint call, or send a few details first. Within 48 hours you'll get your top 3 fixes, in order, and what each one takes.",
         path: "/contact",
       }}
     >
       <PageHeader
         kicker="Free · 30 minutes"
-        title={<>Get your free <span className="text-primary">Punch List</span></>}
+        title={<>Get your free <span className="text-primary">Blueprint</span></>}
         intro="Book the call directly, or send me a few details first and I'll reach out. Either way, you leave with a written plan within 48 hours."
       />
       <Contact />
