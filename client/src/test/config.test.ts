@@ -1,5 +1,5 @@
 // @vitest-environment node
-/* Deployment config tests: old URLs 301 to new pages, sitemap lists only live pages, /punch-list keeps its preview tags. */
+/* Deployment config tests: old URLs 301 to new pages, sitemap lists only live pages, /blueprint keeps its preview tags. */
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -19,6 +19,9 @@ describe("_redirects", () => {
     ["/industries", "/who-i-help"],
     ["/about-me", "/about"],
     ["/about-us", "/about"],
+    ["/punch-list/punch-list-card.png", "/blueprint/blueprint-card.png"],
+    ["/punch-list", "/blueprint/"],
+    ["/punch-list/*", "/blueprint/"],
   ])("%s → %s", (from, to) => {
     expect(rules).toContainEqual([from, to, "301"]);
   });
@@ -32,15 +35,19 @@ describe("sitemap", () => {
   it("lists exactly the live pages", () => {
     const locs = [...pub("sitemap.xml").matchAll(/<loc>(.+?)<\/loc>/g)].map((m) => m[1]);
     expect(locs).toEqual(
-      ["/", "/how-it-works", "/who-i-help", "/about", "/contact", "/punch-list"].map((p) => `https://consulttechcrm.com${p}`),
+      ["/", "/how-it-works", "/who-i-help", "/about", "/contact", "/blueprint"].map((p) => `https://consulttechcrm.com${p}`),
     );
   });
 });
 
-describe("/punch-list (permanent URL)", () => {
+describe("/blueprint (permanent URL)", () => {
   it("keeps its Open Graph preview tags", () => {
-    const html = pub("punch-list/index.html");
+    const html = pub("blueprint/index.html");
     expect(html).toContain('property="og:title"');
-    expect(html).toContain("punch-list-card.png");
+    expect(html).toContain("blueprint-card.png");
+    expect(html).toContain('href="https://consulttechcrm.com/blueprint"');
+  });
+  it("no longer says Punch List", () => {
+    expect(pub("blueprint/index.html")).not.toMatch(/punch[ -]?list/i);
   });
 });
