@@ -1,14 +1,14 @@
-/* 404 page: shown for any unknown route; points visitors home or to the free Punch List call. */
+/* 404 page: shown for any unknown route; points visitors home or to the free Blueprint call. */
 import { Link } from "wouter";
 import PageLayout from "@/components/PageLayout";
-import PunchListButton from "@/components/PunchListButton";
+import BlueprintButton from "@/components/BlueprintButton";
 
 export default function NotFound() {
   return (
     <PageLayout
       seo={{
         title: "Page not found | ConsultTech CRM",
-        description: "That page doesn't exist. Head back to the ConsultTech CRM home page or book a free Punch List call.",
+        description: "That page doesn't exist. Head back to the ConsultTech CRM home page or book a free Blueprint call.",
         noindex: true,
       }}
     >
@@ -19,7 +19,7 @@ export default function NotFound() {
             That page doesn't exist or has moved. The best next step is a free 30-minute call.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <PunchListButton size="lg" />
+            <BlueprintButton size="lg" />
             <Link href="/" className="text-primary font-medium hover:underline">
               Back to the home page
             </Link>

@@ -4,4 +4,7 @@
 /industries                  /who-i-help     301
 /about-me                    /about          301
 /about-us                    /about          301
+/punch-list/punch-list-card.png  /blueprint/blueprint-card.png  301
+/punch-list                  /blueprint/     301
+/punch-list/*                /blueprint/:splat  301
 /*                           /index.html     200

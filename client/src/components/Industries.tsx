@@ -1,9 +1,8 @@
-/* The three industries served: shared data, a Home teaser grid, and the detailed blocks for /who-i-help. */
+/* The two industries served: shared data, a Home teaser grid, and the detailed blocks for /who-i-help. */
 import { Link } from "wouter";
 import { ArrowRight, CheckCircle } from "lucide-react";
 import constructionImg from "@assets/stock_images/web/hero-construction.webp";
 import manufacturingImg from "@assets/stock_images/web/manufacturing.webp";
-import partsImg from "@assets/stock_images/web/parts-warehouse.webp";
 
 export const INDUSTRIES = [
   {
@@ -30,23 +29,11 @@ export const INDUSTRIES = [
     ],
     help: "I connect quoting, orders and customer history so nothing gets typed twice, and your forecast comes from real numbers.",
   },
-  {
-    name: "Automotive Aftermarket",
-    image: partsImg,
-    blurb: "Parts suppliers, performance shops and builders.",
-    symptoms: [
-      "Orders and invoices built by hand",
-      "Sales reps working out of their own spreadsheets",
-      "No reporting on what sells, and to whom",
-      "Error-prone transactions that eat the afternoon",
-    ],
-    help: "I automate the path from order to invoice and keep your reps in one system. For one parts supplier, that took a 45-minute transaction down to 5.",
-  },
 ] as const;
 
 export function IndustriesTeaser() {
   return (
-    <div className="grid md:grid-cols-3 gap-6">
+    <div className="grid md:grid-cols-2 gap-6">
       {INDUSTRIES.map((ind) => (
         <div key={ind.name} className="group overflow-hidden rounded-lg border border-border bg-card">
           <div className="relative h-48 overflow-hidden">

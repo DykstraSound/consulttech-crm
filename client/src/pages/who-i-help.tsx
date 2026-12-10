@@ -1,4 +1,4 @@
-/* Who I Help: construction, manufacturing and automotive aftermarket, each with symptoms and how I help. */
+/* Who I Help: construction and manufacturing, each with symptoms and how I help. */
 import PageLayout from "@/components/PageLayout";
 import PageHeader from "@/components/PageHeader";
 import { IndustryDetails } from "@/components/Industries";
@@ -9,9 +9,9 @@ export default function WhoIHelpPage() {
   return (
     <PageLayout
       seo={{
-        title: "CRM for Construction, Manufacturing & Automotive Aftermarket | ConsultTech CRM",
+        title: "CRM for Construction & Manufacturing | ConsultTech CRM",
         description:
-          "CRM and sales systems for contractors, manufacturers and aftermarket parts suppliers with 100 people or fewer. Zoho or Salesforce, built around how your business actually runs.",
+          "CRM and sales systems for contractors and manufacturers with 100 people or fewer. Zoho or Salesforce, built around how your business actually runs.",
         path: "/who-i-help",
       }}
     >

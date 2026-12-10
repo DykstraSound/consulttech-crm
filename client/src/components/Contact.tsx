@@ -21,10 +21,10 @@ import { UTM_FIELDS, UTM_KEYS, readUtm } from "@/lib/utm";
 import { intakeSchema, type IntakeValues } from "@/lib/schema";
 
 const WHAT_YOU_GET = [
-  "Your top 3 issues, in writing",
-  "Where you are vs. where you want to be",
-  "The right tools for your budget: Zoho or Salesforce",
-  "What to expect, within 48 hours. Free.",
+  "Your top 3 fixes, in writing",
+  "In order: what to tackle first",
+  "What each one takes, in Zoho or Salesforce",
+  "Within 48 hours. Free.",
 ];
 
 const WHY = [
@@ -143,7 +143,7 @@ export default function Contact() {
               <div className="text-center py-8">
                 <CheckCircle className="w-12 h-12 text-green-500 mx-auto mb-4" aria-hidden="true" />
                 <h3 className="text-xl font-semibold text-white mb-2">Thank you!</h3>
-                <p className="text-muted-foreground">Got it. I'll be in touch soon to set up your Punch List call.</p>
+                <p className="text-muted-foreground">Got it. I'll be in touch soon to set up your Blueprint call.</p>
               </div>
             ) : (
               <Form {...form}>
@@ -210,7 +210,7 @@ export default function Contact() {
           <TalkFirstCard />
           <Card className="border-primary/30 bg-gradient-to-br from-primary/10 to-transparent">
             <CardContent className="p-6">
-              <h2 className="text-lg font-semibold text-white mb-3">What's on your punch list</h2>
+              <h2 className="text-lg font-semibold text-white mb-3">What's in your Blueprint</h2>
               <CheckList items={WHAT_YOU_GET} />
             </CardContent>
           </Card>

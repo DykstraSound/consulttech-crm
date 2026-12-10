@@ -1,9 +1,9 @@
-/* Fixed top navigation: logo, the five page links, and the Punch List CTA (desktop and mobile menu). */
+/* Fixed top navigation: logo, the five page links, and the Blueprint CTA (desktop and mobile menu). */
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
-import PunchListButton from "@/components/PunchListButton";
+import BlueprintButton from "@/components/BlueprintButton";
 import { NAV_LINKS } from "@/lib/site";
 import logoImage from "@assets/logo-horizontal.png";
 
@@ -45,7 +45,7 @@ export default function Navigation() {
           </div>
 
           <div className="hidden md:block">
-            <PunchListButton label="Free Punch List" />
+            <BlueprintButton label="Free Blueprint" />
           </div>
 
           <Button
@@ -75,7 +75,7 @@ export default function Navigation() {
                 {link.label}
               </Link>
             ))}
-            <PunchListButton className="w-full mt-4" />
+            <BlueprintButton className="w-full mt-4" />
           </div>
         </div>
       )}

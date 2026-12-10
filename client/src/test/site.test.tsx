@@ -2,9 +2,9 @@
 import { describe, it, expect } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import { renderAt } from "./render";
-import PunchListButton from "@/components/PunchListButton";
+import BlueprintButton from "@/components/BlueprintButton";
 import TalkFirstCard from "@/components/TalkFirstCard";
-import { BOOKING_URL, PUNCH_LIST_PATH, NAV_LINKS, ZOHO_WEBFORM } from "@/lib/site";
+import { BOOKING_URL, BLUEPRINT_PATH, NAV_LINKS, ZOHO_WEBFORM } from "@/lib/site";
 import { UTM_FIELDS, captureUtm, readUtm } from "@/lib/utm";
 
 describe("harness", () => {
@@ -15,10 +15,11 @@ describe("harness", () => {
 });
 
 describe("shared CTAs", () => {
-  it("Punch List button is a full-page link to the static page", () => {
-    render(<PunchListButton />);
-    const a = screen.getByRole("link", { name: /get your free punch list/i });
-    expect(a).toHaveAttribute("href", PUNCH_LIST_PATH);
+  it("Blueprint button is a full-page link to the static page", () => {
+    render(<BlueprintButton />);
+    const a = screen.getByRole("link", { name: /get your free blueprint/i });
+    expect(a).toHaveAttribute("href", BLUEPRINT_PATH);
+    expect(BLUEPRINT_PATH).toBe("/blueprint/");
   });
   it("talk-first card books on Zoho in a new tab", () => {
     render(<TalkFirstCard />);
@@ -47,7 +48,7 @@ const PAGES = [
   { path: "/how-it-works", h1: /how it works/i },
   { path: "/who-i-help", h1: /who i help/i },
   { path: "/about", h1: /about travis/i },
-  { path: "/contact", h1: /get your free punch list/i },
+  { path: "/contact", h1: /get your free blueprint/i },
 ];
 
 describe.each(PAGES)("page $path", ({ path, h1 }) => {
@@ -55,15 +56,17 @@ describe.each(PAGES)("page $path", ({ path, h1 }) => {
     renderAt(path);
     expect(screen.getByRole("heading", { level: 1, name: h1 })).toBeInTheDocument();
   });
-  it("offers the Punch List as a full-page link", () => {
+  it("offers the Blueprint as a full-page link", () => {
     const { container } = renderAt(path);
-    expect(container.querySelectorAll(`a[href="${PUNCH_LIST_PATH}"]`).length).toBeGreaterThan(0);
+    expect(container.querySelectorAll(`a[href="${BLUEPRINT_PATH}"]`).length).toBeGreaterThan(0);
   });
   it("has no old positioning or old booking link", () => {
     const { container } = renderAt(path);
     const text = container.textContent ?? "";
     expect(text).not.toMatch(/health check/i);
     expect(text).not.toMatch(/fractional salesforce/i);
+    expect(text).not.toMatch(/punch[ -]?list/i);
+    expect(text).not.toMatch(/automotive/i);
     expect(container.querySelector('a[href*="calendar.app.google"]')).toBeNull();
   });
 });

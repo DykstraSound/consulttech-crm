@@ -1,4 +1,4 @@
-/* The three-step process (Punch List, Build, Keep It Running). `detailed` adds the specifics shown on /how-it-works. */
+/* The three-step process (Blueprint, Build, Keep It Running). `detailed` adds the specifics shown on /how-it-works. */
 import { Link } from "wouter";
 import { ArrowRight, CheckCircle } from "lucide-react";
 import SectionHeading from "@/components/SectionHeading";
@@ -6,13 +6,13 @@ import SectionHeading from "@/components/SectionHeading";
 export const STEPS = [
   {
     number: "1",
-    title: "The Punch List",
+    title: "The Blueprint",
     tag: "Free · 30 minutes",
-    body: "We talk through your top 3 issues, where the business is versus where you want it, and your budget. Within 48 hours you get a written punch list: current state, goals, the right tools, and what to expect.",
+    body: "We talk through your top 3 issues, where the business is versus where you want it, and your budget. Within 48 hours you get your Blueprint: your top 3 fixes, in order, and what each one takes.",
     details: [
       "Come ready to talk about what's broken. It's not therapy, but it might feel like it.",
       "No pitch. We'll see if we're the right fit, no pressure.",
-      "The punch list is yours to keep, whether we work together or not.",
+      "The Blueprint is yours to keep, whether we work together or not.",
     ],
   },
   {

@@ -1,7 +1,7 @@
-/* Site footer: positioning blurb, page links, Punch List/contact/LinkedIn links and the veteran-owned line. */
+/* Site footer: positioning blurb, page links, Blueprint/contact/LinkedIn links and the veteran-owned line. */
 import { Link } from "wouter";
 import { ArrowRight, Linkedin, Mail } from "lucide-react";
-import { NAV_LINKS, PUNCH_LIST_PATH } from "@/lib/site";
+import { NAV_LINKS, BLUEPRINT_PATH } from "@/lib/site";
 import logoImage from "@assets/logo-horizontal.png";
 
 const linkClass = "flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors";
@@ -16,7 +16,7 @@ export default function Footer() {
           <div>
             <img src={logoImage} alt="ConsultTech CRM" className="h-12 w-auto mb-4" />
             <p className="text-sm text-muted-foreground leading-relaxed">
-              CRM and sales systems for construction, manufacturing and automotive aftermarket businesses with
+              CRM and sales systems for construction and manufacturing businesses with
               100 people or fewer.
             </p>
             <p className="text-sm text-muted-foreground mt-3">
@@ -41,8 +41,8 @@ export default function Footer() {
             <h2 className="kicker mb-4">Get started</h2>
             <ul className="space-y-3">
               <li>
-                <a href={PUNCH_LIST_PATH} className={linkClass}>
-                  <ArrowRight className="w-4 h-4" /> Free Punch List
+                <a href={BLUEPRINT_PATH} className={linkClass}>
+                  <ArrowRight className="w-4 h-4" /> Free Blueprint
                 </a>
               </li>
               <li>
