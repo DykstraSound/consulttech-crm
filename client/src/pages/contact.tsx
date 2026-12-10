@@ -16,7 +16,7 @@ export default function ContactPage() {
       <PageHeader
         kicker="Free · 30 minutes"
         title={<>Get your free <span className="text-primary">Blueprint</span></>}
-        intro="Book the call directly, or send me a few details first and I'll reach out. Either way, you leave with a written plan within 48 hours."
+        intro="Book the call directly, or send me a few details first and I'll reach out. Either way, you'll have your Blueprint within 48 hours."
       />
       <Contact />
     </PageLayout>

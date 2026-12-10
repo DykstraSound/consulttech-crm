@@ -62,6 +62,9 @@ describe("/blueprint (permanent URL)", () => {
   it("no longer says Punch List", () => {
     expect(pub("blueprint/index.html")).not.toMatch(/punch[ -]?list/i);
   });
+  it("meta description names the Blueprint deliverable", () => {
+    expect(pub("blueprint/index.html")).toMatch(/<meta name="description"[^>]*top 3 fixes/);
+  });
   it("targets construction and manufacturing only", () => {
     expect(pub("blueprint/index.html")).not.toMatch(/automotive/i);
   });

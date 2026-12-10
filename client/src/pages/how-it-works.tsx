@@ -19,7 +19,7 @@ export default function HowItWorksPage() {
       <PageHeader
         kicker="Three steps, no surprises"
         title={<>How It <span className="text-primary">Works</span></>}
-        intro="Start with a free conversation. Leave with a written plan. If we build it together, you'll know the scope, the timeline and the price before any work starts."
+        intro="Start with a free conversation. Leave with your Blueprint. If we build it together, you'll know the scope, the timeline and the price before any work starts."
       />
       <HowItWorks detailed />
       <section className="py-16 lg:py-20">
