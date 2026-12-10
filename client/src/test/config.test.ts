@@ -1,8 +1,9 @@
 // @vitest-environment node
 /* Deployment config tests: old URLs 301 to new pages, sitemap lists only live pages, /blueprint keeps its preview tags. */
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { STORAGE_KEY } from "@/lib/utm";
 
 const pub = (f: string) => readFileSync(fileURLToPath(new URL(`../../public/${f}`, import.meta.url)), "utf8");
 
@@ -21,13 +22,24 @@ describe("_redirects", () => {
     ["/about-us", "/about"],
     ["/punch-list/punch-list-card.png", "/blueprint/blueprint-card.png"],
     ["/punch-list", "/blueprint/"],
-    ["/punch-list/*", "/blueprint/"],
+    ["/punch-list/*", "/blueprint/:splat"],
   ])("%s → %s", (from, to) => {
     expect(rules).toContainEqual([from, to, "301"]);
   });
 
   it("keeps the SPA fallback as the last rule", () => {
     expect(rules.at(-1)).toEqual(["/*", "/index.html", "200"]);
+  });
+
+  it("puts the card rule before the /punch-list/* splat (first match wins)", () => {
+    const card = rules.findIndex((r) => r[0] === "/punch-list/punch-list-card.png");
+    const splat = rules.findIndex((r) => r[0] === "/punch-list/*");
+    expect(card).toBeGreaterThanOrEqual(0);
+    expect(card).toBeLessThan(splat);
+  });
+
+  it("has no client/public/punch-list folder shadowing the redirects", () => {
+    expect(existsSync(fileURLToPath(new URL("../../public/punch-list", import.meta.url)))).toBe(false);
   });
 });
 
@@ -52,5 +64,8 @@ describe("/blueprint (permanent URL)", () => {
   });
   it("targets construction and manufacturing only", () => {
     expect(pub("blueprint/index.html")).not.toMatch(/automotive/i);
+  });
+  it("captures UTM tags under the same sessionStorage key as the React app", () => {
+    expect(pub("blueprint/index.html")).toContain(`sessionStorage.setItem("${STORAGE_KEY}"`);
   });
 });
