@@ -10,7 +10,7 @@ export default function Hero() {
       <img src={heroImage} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
       <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/80 to-black/50" />
       <div className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20">
-        <p className="kicker mb-5">CRM for construction, manufacturing &amp; automotive aftermarket</p>
+        <p className="kicker mb-5">CRM for construction &amp; manufacturing</p>
         <h1 className="font-display uppercase font-extrabold text-white text-5xl sm:text-6xl lg:text-7xl leading-[0.92] max-w-4xl">
           The vision's usually right.
           <span className="block text-primary mt-2">I'll give you the tools to get it there.</span>

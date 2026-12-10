@@ -50,4 +50,7 @@ describe("/blueprint (permanent URL)", () => {
   it("no longer says Punch List", () => {
     expect(pub("blueprint/index.html")).not.toMatch(/punch[ -]?list/i);
   });
+  it("targets construction and manufacturing only", () => {
+    expect(pub("blueprint/index.html")).not.toMatch(/automotive/i);
+  });
 });

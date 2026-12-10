@@ -16,7 +16,7 @@ export default function Footer() {
           <div>
             <img src={logoImage} alt="ConsultTech CRM" className="h-12 w-auto mb-4" />
             <p className="text-sm text-muted-foreground leading-relaxed">
-              CRM and sales systems for construction, manufacturing and automotive aftermarket businesses with
+              CRM and sales systems for construction and manufacturing businesses with
               100 people or fewer.
             </p>
             <p className="text-sm text-muted-foreground mt-3">

@@ -66,6 +66,7 @@ describe.each(PAGES)("page $path", ({ path, h1 }) => {
     expect(text).not.toMatch(/health check/i);
     expect(text).not.toMatch(/fractional salesforce/i);
     expect(text).not.toMatch(/punch[ -]?list/i);
+    expect(text).not.toMatch(/automotive/i);
     expect(container.querySelector('a[href*="calendar.app.google"]')).toBeNull();
   });
 });

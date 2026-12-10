@@ -16,7 +16,7 @@ const JSON_LD = {
   name: "ConsultTech CRM",
   url: SITE_URL,
   description:
-    "Zoho and Salesforce CRM implementation for construction, manufacturing and automotive aftermarket businesses with 100 people or fewer.",
+    "Zoho and Salesforce CRM implementation for construction and manufacturing businesses with 100 people or fewer.",
   areaServed: "US",
   address: { "@type": "PostalAddress", addressLocality: "Wildersville", addressRegion: "TN", addressCountry: "US" },
   founder: { "@type": "Person", name: "Travis Dykstra" },
@@ -30,7 +30,7 @@ export default function Home() {
       seo={{
         title: "ConsultTech CRM | You've Got the Plan. I Build the System Behind It.",
         description:
-          "Zoho and Salesforce CRM for construction, manufacturing and automotive aftermarket businesses with 100 people or fewer. Start with a free 30-minute call and your Blueprint in 48 hours.",
+          "Zoho and Salesforce CRM for construction and manufacturing businesses with 100 people or fewer. Start with a free 30-minute call and your Blueprint in 48 hours.",
         path: "/",
         jsonLd: JSON_LD,
       }}

@@ -35,7 +35,7 @@ export const ZOHO_WEBFORM = {
   honeypot: "aG9uZXlwb3Q",
   options: {
     companySize: ["1-10", "11-25", "26-50", "51-100", "More than 100"],
-    industry: ["Construction", "Manufacturing", "Automotive Aftermarket", "Other"],
+    industry: ["Construction", "Manufacturing", "Other"],
     currentTools: ["Spreadsheets / paper", "Zoho", "Salesforce", "Another CRM", "Mix of disconnected tools"],
   },
 } as const;
