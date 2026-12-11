@@ -7,4 +7,6 @@
 /punch-list/punch-list-card.png  /blueprint/blueprint-card.png  301
 /punch-list                  /blueprint/     301
 /punch-list/*                /blueprint/:splat  301
+/bp                          /blueprint/?utm_source=linkedin&utm_medium=dripify&utm_campaign=blueprint-construction-owner  302
+/bp-ops                      /blueprint/?utm_source=linkedin&utm_medium=dripify&utm_campaign=blueprint-construction-ops  302
 /*                           /index.html     200

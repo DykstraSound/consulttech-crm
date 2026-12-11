@@ -1,5 +1,5 @@
 // @vitest-environment node
-/* Deployment config tests: old URLs 301 to new pages, sitemap lists only live pages, /blueprint keeps its preview tags. */
+/* Deployment config tests: old URLs 301 to new pages, outreach short links 302 with UTMs, sitemap lists only live pages, /blueprint keeps its preview tags. */
 import { describe, it, expect } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -25,6 +25,17 @@ describe("_redirects", () => {
     ["/punch-list/*", "/blueprint/:splat"],
   ])("%s → %s", (from, to) => {
     expect(rules).toContainEqual([from, to, "301"]);
+  });
+
+  it.each([
+    ["/bp", "blueprint-construction-owner"],
+    ["/bp-ops", "blueprint-construction-ops"],
+  ])("short link %s 302s to /blueprint/ tagged %s", (from, campaign) => {
+    expect(rules).toContainEqual([
+      from,
+      `/blueprint/?utm_source=linkedin&utm_medium=dripify&utm_campaign=${campaign}`,
+      "302",
+    ]);
   });
 
   it("keeps the SPA fallback as the last rule", () => {
